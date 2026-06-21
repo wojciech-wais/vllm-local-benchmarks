@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv-cu128/
+venv/
+.ipynb_checkpoints/
+
+# Verbose run logs (raw vLLM stdout); summaries/CSVs/charts are kept as evidence
+*.log
+results/*.log
+
+# Hugo build artifacts
+site/public/
+site/resources/
+.hugo_build.lock

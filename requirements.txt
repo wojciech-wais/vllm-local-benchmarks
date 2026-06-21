@@ -1,0 +1,22 @@
+# vLLM KV Cache Optimizer — pinned dependencies
+#
+# vLLM is intentionally pinned to the version this suite was developed and
+# validated against. The cache-instrumentation hooks (V1 StatLoggerBase,
+# SchedulerStats.prefix_cache_stats / kv_cache_usage / kv_cache_eviction_events,
+# RequestOutput.num_cached_tokens) are version-sensitive internals.
+#
+# This pin targets a CUDA-13 driver (>=580). On a CUDA-12.8 driver (e.g. the
+# RTX 3060 box used here), install the matching cu128 stack instead — see the
+# "Reproducing on this box" section of the README:
+#   vllm==0.19.1  +  torch==2.10.0+cu128  (from the cu128 index)
+# The instrumentation code is identical across both.
+vllm==0.23.0
+
+# Pinned to match the Torch that vLLM 0.23.0 ships against. If vLLM already
+# brought its own torch, leave it untouched — do not let pip downgrade it.
+# torch is installed transitively by vllm; listed here for documentation.
+
+numpy>=1.26,<3
+pandas>=2.0,<3
+scipy>=1.11,<2
+matplotlib>=3.7,<4
