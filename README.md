@@ -1,5 +1,8 @@
 # vLLM KV Cache Optimizer — Prefix Caching Benchmark
 
+📊 **Live results site:** https://wojciech-wais.github.io/vllm-local-benchmarks/
+(Hugo site in [`site/`](site/), auto-deployed to GitHub Pages on push to `main`).
+
 A rigorous benchmarking suite that measures the **real-world impact of vLLM's
 automatic prefix caching (APC)** on time-to-first-token (TTFT), throughput and
 GPU KV-cache utilization across three production-shaped workloads. The suite is

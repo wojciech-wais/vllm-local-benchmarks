@@ -1,0 +1,51 @@
+{{ define "main" }}
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">vLLM · Automatic Prefix Caching · paged attention</p>
+    <h1>KV Cache Optimizer</h1>
+    <p class="lede">
+      A rigorous benchmark of how vLLM's prefix caching reshapes
+      <strong>time-to-first-token</strong>, <strong>throughput</strong>, and
+      <strong>GPU cache pressure</strong> across three production-shaped workloads —
+      and where naive LRU eviction falls off a cliff.
+    </p>
+    <ul class="badges">
+      <li>1× RTX 3060 (12&nbsp;GB)</li>
+      <li>Qwen2.5-3B-Instruct · FP16</li>
+      <li>vLLM V1</li>
+      <li>500 req / workload</li>
+    </ul>
+    <div class="hero-cta">
+      <a class="btn" href="#exp1">See the results ↓</a>
+      <a class="btn ghost" href="{{ site.Params.repo }}">View source</a>
+    </div>
+  </div>
+</header>
+
+<section class="metrics">
+  <div class="wrap grid-4">
+    <div class="metric">
+      <span class="metric-num">−99.9%</span>
+      <span class="metric-label">p95 TTFT, 2048-tok shared prompt<br>(247&nbsp;s → 362&nbsp;ms)</span>
+    </div>
+    <div class="metric">
+      <span class="metric-num">3.7×</span>
+      <span class="metric-label">throughput, shared prompt<br>(161 → 591 tok/s)</span>
+    </div>
+    <div class="metric">
+      <span class="metric-num">p = 0.90</span>
+      <span class="metric-label">random workload: no significant<br>change — the honesty check</span>
+    </div>
+    <div class="metric">
+      <span class="metric-num">+92.9%</span>
+      <span class="metric-label">p50 TTFT, multi-turn chat<br>(1675 → 119&nbsp;ms)</span>
+    </div>
+  </div>
+</section>
+
+<main class="content">
+  <div class="wrap">
+    {{ .Content }}
+  </div>
+</main>
+{{ end }}

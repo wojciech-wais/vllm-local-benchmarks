@@ -1,0 +1,23 @@
+# Hugo config. baseURL is overridden in CI by the GitHub Pages workflow
+# (--baseURL "${{ steps.pages.outputs.base_url }}/") so it works under the
+# /vllm-local-benchmarks/ project path. Using config.toml (not hugo.toml) keeps
+# it compatible with both old and new Hugo.
+baseURL = "https://wojciech-wais.github.io/vllm-local-benchmarks/"
+languageCode = "en-us"
+title = "vLLM KV Cache Optimizer"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Benchmarking vLLM automatic prefix caching on an RTX 3060: TTFT, throughput, and the eviction wall."
+  repo = "https://github.com/wojciech-wais/vllm-local-benchmarks"
+
+[markup.goldmark.renderer]
+  unsafe = true  # allow raw HTML in markdown (figure captions, etc.)
+
+[markup.goldmark.parser.attribute]
+  title = true  # enable `## Heading {#id}` explicit anchors
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 2

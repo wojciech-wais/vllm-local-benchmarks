@@ -1,0 +1,10 @@
+{{- /* Minimal figure shortcode that resolves src against the site baseURL so
+       images work correctly under the /vllm-local-benchmarks/ project path. */ -}}
+<figure>
+  <img src="{{ .Get "src" | relURL }}"
+       alt="{{ with .Get "alt" }}{{ . }}{{ else }}{{ .Get "caption" }}{{ end }}"
+       loading="lazy">
+  {{- with .Get "caption" }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>
