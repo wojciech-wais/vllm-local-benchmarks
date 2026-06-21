@@ -1,0 +1,64 @@
+{
+  "experiment": "exp3_eviction_pressure",
+  "env": {
+    "vllm_version": "0.19.1",
+    "torch_version": "2.10.0+cu128",
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "gpu_total_mem_gb": 12.5,
+    "gpu_free_mem_gb": 12.26
+  },
+  "gpu_memory_utilization": 0.85,
+  "num_gpu_blocks": 1024,
+  "constrained_via": "num_gpu_blocks_override",
+  "blocks_per_prefix": 32,
+  "capacity_prefixes": 32,
+  "system_prompt_len": 512,
+  "num_requests_per_level": 400,
+  "levels": [
+    {
+      "multiplier": 0.5,
+      "num_distinct_prefixes": 16,
+      "pressure_ratio": 0.5,
+      "hit_rate": 0.8324043106651803,
+      "ttft_p99_ms": 211.30275466479353,
+      "ttft_std_ms": 27.27433510285698,
+      "eviction_events": 0
+    },
+    {
+      "multiplier": 1.0,
+      "num_distinct_prefixes": 32,
+      "pressure_ratio": 1.0,
+      "hit_rate": 0.0,
+      "ttft_p99_ms": 39342.79032363382,
+      "ttft_std_ms": 10336.991635560174,
+      "eviction_events": 0
+    },
+    {
+      "multiplier": 2.0,
+      "num_distinct_prefixes": 64,
+      "pressure_ratio": 2.0,
+      "hit_rate": 0.0,
+      "ttft_p99_ms": 39347.02793403994,
+      "ttft_std_ms": 10337.78289675655,
+      "eviction_events": 0
+    },
+    {
+      "multiplier": 5.0,
+      "num_distinct_prefixes": 160,
+      "pressure_ratio": 5.0,
+      "hit_rate": 0.0,
+      "ttft_p99_ms": 39361.4591843792,
+      "ttft_std_ms": 10339.195870333557,
+      "eviction_events": 0
+    },
+    {
+      "multiplier": 10.0,
+      "num_distinct_prefixes": 320,
+      "pressure_ratio": 10.0,
+      "hit_rate": 0.0,
+      "ttft_p99_ms": 39350.2482876429,
+      "ttft_std_ms": 10338.912922489182,
+      "eviction_events": 0
+    }
+  ]
+}

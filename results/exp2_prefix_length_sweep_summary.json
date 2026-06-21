@@ -1,0 +1,66 @@
+{
+  "experiment": "exp2_prefix_length_sweep",
+  "env": {
+    "vllm_version": "0.19.1",
+    "torch_version": "2.10.0+cu128",
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "gpu_total_mem_gb": 12.5,
+    "gpu_free_mem_gb": 12.26
+  },
+  "sweep": [
+    {
+      "prefix_len": 64,
+      "hit_rate": 0.3780718336483932,
+      "ttft_improvement_p95_pct": 26.180689231309138,
+      "ttft_improvement_mean_pct": 21.59123300639637,
+      "time_to_steady_state_requests": 0,
+      "apc_off_p95_ttft_ms": 186.22552116867146,
+      "apc_on_p95_ttft_ms": 137.47039620211578
+    },
+    {
+      "prefix_len": 128,
+      "hit_rate": 0.5486968449931413,
+      "ttft_improvement_p95_pct": 49.097940228899084,
+      "ttft_improvement_mean_pct": 38.12692462553353,
+      "time_to_steady_state_requests": 0,
+      "apc_off_p95_ttft_ms": 273.53603285155236,
+      "apc_on_p95_ttft_ms": 139.23547493759543
+    },
+    {
+      "prefix_len": 256,
+      "hit_rate": 0.70859167404783,
+      "ttft_improvement_p95_pct": 74.44457595383841,
+      "ttft_improvement_mean_pct": 63.94664813717675,
+      "time_to_steady_state_requests": 0,
+      "apc_off_p95_ttft_ms": 541.0919765679864,
+      "apc_on_p95_ttft_ms": 138.27834909170627
+    },
+    {
+      "prefix_len": 512,
+      "hit_rate": 0.8294453084499741,
+      "ttft_improvement_p95_pct": 97.45457791414354,
+      "ttft_improvement_mean_pct": 95.00474130855729,
+      "time_to_steady_state_requests": 0,
+      "apc_off_p95_ttft_ms": 6043.2467074890155,
+      "apc_on_p95_ttft_ms": 153.82613639521875
+    },
+    {
+      "prefix_len": 1024,
+      "hit_rate": 0.9067724567866251,
+      "ttft_improvement_p95_pct": 99.56035381702245,
+      "ttft_improvement_mean_pct": 99.47388646596801,
+      "time_to_steady_state_requests": 0,
+      "apc_off_p95_ttft_ms": 42000.24948569917,
+      "apc_on_p95_ttft_ms": 184.6524937049253
+    },
+    {
+      "prefix_len": 2048,
+      "hit_rate": 0.9511071481646605,
+      "ttft_improvement_p95_pct": 99.73134211548042,
+      "ttft_improvement_mean_pct": 99.73156081568159,
+      "time_to_steady_state_requests": 0,
+      "apc_off_p95_ttft_ms": 120636.48551854856,
+      "apc_on_p95_ttft_ms": 324.0994299529119
+    }
+  ]
+}

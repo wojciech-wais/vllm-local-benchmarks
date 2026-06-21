@@ -1,0 +1,41 @@
+{
+  "experiment": "exp4_custom_eviction",
+  "capacity_prefixes": 32,
+  "sim_requests": 20000,
+  "zipf_s": 1.1,
+  "levels": [
+    {
+      "multiplier": 2.0,
+      "num_distinct": 64,
+      "hit_rates": {
+        "LRU": 0.82725,
+        "FrequencyAwareLRU": 0.84955,
+        "OPT (offline)": 0.9212
+      },
+      "freq_vs_lru_abs_gain": 0.022299999999999986,
+      "freq_pct_of_opt": 0.9222210160660009
+    },
+    {
+      "multiplier": 5.0,
+      "num_distinct": 160,
+      "hit_rates": {
+        "LRU": 0.67035,
+        "FrequencyAwareLRU": 0.7074,
+        "OPT (offline)": 0.8215
+      },
+      "freq_vs_lru_abs_gain": 0.03705000000000003,
+      "freq_pct_of_opt": 0.8611077297626294
+    },
+    {
+      "multiplier": 10.0,
+      "num_distinct": 320,
+      "hit_rates": {
+        "LRU": 0.5903,
+        "FrequencyAwareLRU": 0.63155,
+        "OPT (offline)": 0.7582
+      },
+      "freq_vs_lru_abs_gain": 0.0412499999999999,
+      "freq_pct_of_opt": 0.8329596412556053
+    }
+  ]
+}
